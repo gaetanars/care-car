@@ -26,6 +26,7 @@ plan d'entretien périodique, journal des interventions avec coûts et factures,
 - Flux iCal des échéances par utilisateur
 - Export PDF du carnet avec factures agrégées
 - Analytique : fréquence et coûts
+- Serveur MCP en lecture seule pour claude.ai (§15, ajout post-validation V1)
 
 ### 2.2 Hors périmètre V1
 
@@ -285,7 +286,7 @@ Saisie manuelle dans l'interface, pas de fonction d'import (3 véhicules, sans m
 | Fichiers | Système de fichiers, sur volume |
 | PDF | Génération côté application : fiche du carnet et fusion (pdf-lib) des factures ; pas de conversion d'images (§8) |
 | ORM / migrations | Drizzle ORM + better-sqlite3, migrations drizzle-kit |
-| Auth | Better Auth (provider Google OIDC), sessions en base, cookie HttpOnly, Secure, SameSite=Lax |
+| Auth | Better Auth (provider Google OIDC), sessions en base, cookie HttpOnly, Secure, SameSite=Lax ; serveur d'autorisation OAuth 2.1 pour le MCP, clés `jwks` en base, lecture HTTPS sortante des métadonnées client (§15) |
 
 Aucune tâche planifiée ni worker en V1 : échéances, statuts et flux iCal sont calculés à la demande.
 
@@ -344,3 +345,27 @@ Aucune tâche planifiée ni worker en V1 : échéances, statuts et flux iCal son
 | 9 | `VALARM` | Client cible Apple Calendar : `VALARM` conservé, pas de second événement (§9) |
 | 10 | Code des types d'opération | Colonne `operation_type.code` (nullable, unique) : le moteur identifie le CT par ce code, jamais par id ni nom. Ajout de mois ramené au dernier jour du mois cible. Date projetée en arrondi bas, sans borne. km/jour ≤ 0 ⇒ pas de projection (§5, §6.2, §6.3, §6.5). |
 | 11 | Factures et contre-visite | PDF seul, 10 Mo par envoi, conversion d'images reportée (§8). Contre-visite CT saisissable dans une intervention (coût tracé), sans effet sur l'échéance, jamais ajoutée au plan (§6.5, §6.6) |
+| 12 | Serveur MCP | Lecture seule, cible claude.ai (connecteur personnalisé distant), OAuth 2.1 porté par Better Auth, 5 outils, factures non exposées (§15) |
+
+## 15. Serveur MCP
+
+Interroger CareCar en langage naturel depuis claude.ai (historique, coûts, fiche technique, échéances) sans passer par les filtres de l'interface.
+
+- **Cible** : claude.ai uniquement, connecteur personnalisé distant. URL à saisir : `${APP_URL}/api/mcp` (c'est aussi l'identifiant de ressource, `resource`, des jetons).
+- **Protocole** : SDK `@modelcontextprotocol/server`, mode sans état (`legacy: "stateless"`, défaut) : sert les clients 2026-07-28 et 2025. `POST` seul ; `GET` et `DELETE` répondent 405. Host et Origin validés.
+- **Lecture seule** : aucun outil n'écrit. Tous portent `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`.
+- **Autorisation** : OAuth 2.1 (Better Auth : `@better-auth/mcp`, `@better-auth/oauth-provider`, `jwt`, `@better-auth/cimd`). Enregistrement du client par Client ID Metadata Document (CIMD) ; enregistrement dynamique désactivé (déprécié par la spec MCP). Connexion par la page Google existante, puis page de consentement `/oauth/consent` (nom du client en texte seul, jamais son logo). Le serveur doit pouvoir sortir en HTTPS pour lire le CIMD.
+- **Scope** : un seul, `carecar:read`, plus `offline_access` (refresh token, sans réutilisation après rotation).
+- **Propriétaire** : `ownerId` = `sub` du jeton vérifié (signature, émetteur, audience = `resource`, scope), jamais un argument d'outil. Pas de transmission du jeton à un tiers.
+- **Liste blanche (§13.6)** : `user.allowed` revérifié à chaque appel MCP (sinon 401). Le retrait d'un utilisateur supprime aussi ses refresh tokens, jetons d'accès stockés et consentements OAuth.
+- **Outils** (noms et descriptions en anglais, données en français ; résultats en texte et `structuredContent`, montants en euros et en centimes TTC, dates ISO) :
+
+| Outil | Contenu |
+|---|---|
+| `list_vehicles` | Véhicules actifs et archivés : id, plaque, marque, modèle, énergie, km actuel (affiché et réel) |
+| `get_vehicle` | Identité, km actuel, km/jour, fluides, pièces et URLs, plan avec échéances et statuts (archivé : plan sans statut, §6.3, §10) |
+| `list_due_items` | Échéances des véhicules actifs, filtre de statut optionnel, tri du tableau de bord (§7), `a_renseigner` exclu comme sur le tableau de bord ; km d'échéance en affiché et réel (§6.1) |
+| `search_interventions` | Filtres : véhicule, type d'opération (texte), période, prestataire ; opérations, pièces, MO, totaux |
+| `get_costs` | Indicateurs §11, mêmes filtres que l'analytique ; rappel « MO non ventilée » (§6.7) |
+
+- **Factures** : non exposées ; les résultats contiennent les liens `${APP_URL}/...` vers les pages de l'application.

@@ -187,6 +187,15 @@ care-car n'a **pas de mot de passe** : l'authentification passe uniquement par G
 > [!IMPORTANT]
 > Les secrets restent dans `.env` ou les variables d'environnement. Ne jamais les committer.
 
+## 🤖 Connecter à claude.ai (serveur MCP)
+
+CareCar expose un serveur MCP en lecture seule (historique, coûts, fiche technique, échéances).
+
+1. Dans claude.ai : **Paramètres → Connecteurs → Ajouter un connecteur personnalisé**, URL : `<APP_URL>/api/mcp` (exactement, sans slash final).
+2. Connexion Google, puis page de consentement CareCar : **Autoriser**.
+3. Prérequis : l'instance doit pouvoir **sortir en HTTPS** (le client est décrit par un document de métadonnées lu côté serveur, CIMD).
+4. Retirer un utilisateur de la liste blanche coupe aussi son accès MCP.
+
 ## 🛠️ Développement
 
 ```bash

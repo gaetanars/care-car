@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/server/db/client";
-import { session, user } from "@/server/db/schema";
+import { oauthAccessToken, oauthConsent, oauthRefreshToken, session, user } from "@/server/db/schema";
 
 // Allow-list management (SPEC §4). Not owner-scoped: it concerns accounts, not vehicle data.
 
@@ -41,7 +41,7 @@ export function allowUser(email: string, role: Role): void {
     .run();
 }
 
-/** Removes from the allow-list and kills the sessions; vehicles are kept (§4). Refuses self. */
+/** Removes from the allow-list and kills the sessions and OAuth tokens/consents (§15); vehicles are kept (§4). Refuses self. */
 export function revokeUser(actorId: string, userId: string): boolean {
   if (actorId === userId) return false;
   return getDb().transaction((tx) => {
@@ -53,6 +53,10 @@ export function revokeUser(actorId: string, userId: string): boolean {
       .get();
     if (!updated) return false;
     tx.delete(session).where(eq(session.userId, userId)).run();
+    // Access tokens reference refresh tokens: delete them first.
+    tx.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, userId)).run();
+    tx.delete(oauthRefreshToken).where(eq(oauthRefreshToken.userId, userId)).run();
+    tx.delete(oauthConsent).where(eq(oauthConsent.userId, userId)).run();
     return true;
   });
 }

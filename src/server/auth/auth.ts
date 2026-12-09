@@ -2,8 +2,19 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
+import { jwt } from "better-auth/plugins";
+import { cimd } from "@better-auth/cimd";
+import { fetchClientMetadataResource } from "@better-auth/cimd/node";
+import { mcp } from "@better-auth/mcp";
 import { authStore } from "@/server/data/auth-store";
 import { isUserAllowed } from "@/server/data/users";
+
+/** Canonical MCP resource (SPEC §15): exactly the URL entered in claude.ai. */
+export function mcpResourceUrl() {
+  return `${process.env.APP_URL}/api/mcp`;
+}
+
+export const MCP_SCOPE = "carecar:read";
 
 function build() {
   const { db, schema } = authStore();
@@ -27,6 +38,20 @@ function build() {
         updateUserInfoOnLink: true,
       },
     },
+    // The jwt plugin's session → JWT endpoint is not needed: only OAuth tokens are issued.
+    disabledPaths: ["/token"],
+    plugins: [
+      jwt({ disableSettingJwtHeader: true }),
+      mcp({
+        loginPage: "/login",
+        consentPage: "/oauth/consent",
+        resource: mcpResourceUrl(),
+        scopes: [MCP_SCOPE, "offline_access"],
+        refreshTokenReuseInterval: 0,
+      }),
+      // Client ID Metadata Documents only: dynamic registration is deprecated by the MCP spec.
+      cimd({ fetchClientMetadataResource, metadataProfile: "mcp-2026-07-28" }),
+    ],
     onAPIError: { errorURL: `${process.env.APP_URL}/login` },
     databaseHooks: {
       session: {

@@ -36,6 +36,13 @@
       "when": 1791713856283,
       "tag": "0004_oval_zeigeist",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796834066903,
+      "tag": "0005_flashy_paladin",
+      "breakpoints": true
     }
   ]
 }
