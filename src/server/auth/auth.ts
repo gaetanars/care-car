@@ -11,7 +11,13 @@ import { isUserAllowed } from "@/server/data/users";
 
 /** Canonical MCP resource (SPEC §15): exactly the URL entered in claude.ai. */
 export function mcpResourceUrl() {
-  return `${process.env.APP_URL}/api/mcp`;
+  const base = process.env.APP_URL;
+  if (base) return `${base}/api/mcp`;
+  // `next build` prerenders pages without runtime env (Docker build): any valid
+  // placeholder will do, it is never served. At runtime a missing APP_URL is fatal.
+  if (process.env.NEXT_PHASE === "phase-production-build")
+    return "http://localhost/api/mcp";
+  throw new Error("APP_URL is required");
 }
 
 export const MCP_SCOPE = "carecar:read";
