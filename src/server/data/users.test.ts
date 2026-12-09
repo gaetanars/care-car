@@ -1,7 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { session, user, vehicle } from "@/server/db/schema";
+import {
+  oauthAccessToken,
+  oauthClient,
+  oauthConsent,
+  oauthRefreshToken,
+  session,
+  user,
+  vehicle,
+} from "@/server/db/schema";
 import { createTestDb, insertUser, type TestDb } from "./test-db";
 
 const holder = vi.hoisted(() => ({ db: undefined as unknown }));
@@ -85,6 +93,31 @@ describe("revokeUser", () => {
     expect(sessionCount(b)).toBe(0);
     expect(sessionCount(a)).toBe(1);
     expect(isUserAllowed(a)).toBe(true);
+  });
+
+  it("deletes the target's OAuth tokens and consents, only theirs (SPEC §15)", () => {
+    db.insert(oauthClient)
+      .values({ id: "c", clientId: "client", redirectUris: ["https://x/cb"] })
+      .run();
+    const now = new Date();
+    const expiresAt = new Date(Date.now() + 3_600_000);
+    for (const u of [a, b]) {
+      db.insert(oauthRefreshToken)
+        .values({ id: `r-${u}`, token: `rt-${u}`, clientId: "client", userId: u, expiresAt, createdAt: now, scopes: ["carecar:read"] })
+        .run();
+      db.insert(oauthAccessToken)
+        .values({ id: `t-${u}`, token: `at-${u}`, clientId: "client", userId: u, refreshId: `r-${u}`, expiresAt, createdAt: now, scopes: ["carecar:read"] })
+        .run();
+      db.insert(oauthConsent)
+        .values({ id: `k-${u}`, clientId: "client", userId: u, createdAt: now, updatedAt: now, scopes: ["carecar:read"] })
+        .run();
+    }
+    expect(revokeUser(a, b)).toBe(true);
+    const left = (t: typeof oauthAccessToken | typeof oauthRefreshToken | typeof oauthConsent) =>
+      db.select({ userId: t.userId }).from(t).all().map((r) => r.userId);
+    expect(left(oauthAccessToken)).toEqual([a]);
+    expect(left(oauthRefreshToken)).toEqual([a]);
+    expect(left(oauthConsent)).toEqual([a]);
   });
 
   it("keeps the revoked user's vehicles (SPEC §4)", () => {

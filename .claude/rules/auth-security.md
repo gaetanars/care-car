@@ -15,3 +15,4 @@ paths:
 - Fichiers : PDF uniquement, type vérifié par magic bytes, 10 Mo max par envoi, servis uniquement après contrôle du propriétaire, jamais en statique (§8).
 - Validation serveur de toute entrée (types, bornes, tailles) avec `zod`.
 - Aucun secret dans le dépôt : variables d'environnement uniquement.
+- Jeton MCP (§15) : audience = `${APP_URL}/api/mcp`, scope `carecar:read` ; `sub` = propriétaire, jamais un argument d'outil ; aucun passthrough du jeton ; `user.allowed` revérifié à chaque appel ; outils en lecture seule ; page de consentement : nom du client en texte seul, jamais son `logo_uri`.

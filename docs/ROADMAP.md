@@ -46,3 +46,6 @@ Critères communs à chaque jalon : `pnpm check` vert, E2E des parcours touchés
   - Sortie : tableaux en lecture + `EditDialog` sur toutes les listes modifiables ; aucun `max-w-2xl` ; formulaires en grille ; Synthèse en 2 colonnes dès `lg` ; E2E verts.
   - Livré : conteneur `max-w-6xl`, `EditDialog` (`src/components/edit-dialog.tsx`, dialog shadcn en feuille basse sur mobile), `ActionForm.onSuccess`, tableaux pour plan, fluides, pièces, relevés, changements de compteur, carnet, échéances du tableau de bord, archivés, admin (liste blanche, catalogue, plans types).
   - Décision : les relevés et changements de compteur n'ont pas d'édition (pas d'action de mise à jour) ; ils gardent « Supprimer » en ligne.
+- [x] **11. Serveur MCP** (§15) — lecture seule, claude.ai, OAuth 2.1 Better Auth.
+  - Sortie : `POST /api/mcp` sans jeton → 401 + `WWW-Authenticate` (`resource_metadata`) ; métadonnées OAuth (`resource`, CIMD, `none`, `S256`) ; 5 outils testés, avec test d'isolation par propriétaire ; liste blanche revérifiée (401) ; `revokeUser` supprime les jetons OAuth ; page de consentement.
+  - Reste à valider à la main sur l'instance NAS : connecteur claude.ai, Google puis consentement, 5 questions types, jeton JWT (sinon claude.ai n'envoie pas `resource`, RFC 8707 : à surveiller en premier), retrait de la liste blanche → le connecteur échoue.
