@@ -46,7 +46,7 @@ export async function changeRole(formData: FormData) {
   revalidatePath("/admin");
 }
 
-// Catalogue and plan templates (SPEC §2.1, §4). ActionForm state: error or {}.
+// Catalogue and plan templates (spec administration). ActionForm state: error or {}.
 
 const IN_USE = "Type utilisé : désactivez-le plutôt.";
 const DUPLICATE_NAME = "Un type porte déjà ce nom.";

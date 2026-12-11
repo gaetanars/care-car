@@ -4,7 +4,7 @@ paths:
   - "drizzle/**"
 ---
 
-# Accès aux données (SPEC §4, §5, §13.2)
+# Accès aux données (spec access-control)
 
 - `src/server/db` et `src/server/data` sont les seuls endroits qui importent `drizzle-orm` ou `better-sqlite3` (lint). Tout le reste passe par `src/server/data`.
 - Toute fonction qui touche une donnée de véhicule prend `ownerId` en paramètre obligatoire et filtre dessus. Pas de valeur par défaut, pas de variante « admin ».

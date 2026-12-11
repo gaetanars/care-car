@@ -17,7 +17,7 @@ import { today } from "@/app/vehicles/form-utils";
 import { loadSummary } from "@/app/vehicles/summary";
 import type { OdometerReplacement } from "@/domain/types";
 
-// Read-only MCP tools (SPEC §15). Each tool is a pure `(ownerId, args) → result`
+// Read-only MCP tools (spec mcp-server). Each tool is a pure `(ownerId, args) → result`
 // function: `ownerId` comes from the verified token, never from an argument.
 // Names and descriptions are English (protocol surface), data is French.
 
@@ -58,7 +58,7 @@ const Due = z.object({
   effectiveDate: z.string().nullable(),
   dueDate: z.string().nullable(),
   projectedDate: z.string().nullable(),
-  /** Displayed km (what the counter will show, §6.1) and the real km behind it. */
+  /** Displayed km (what the counter will show, spec odometer) and the real km behind it. */
   dueKm: KmPair.nullable(),
   lastRealization: z
     .object({ date: z.string(), displayedKm: z.number(), realKm: z.number() })
@@ -167,7 +167,7 @@ const getVehicleOutput = z.object({
       operationType: z.string(),
       intervalKm: z.number().nullable(),
       intervalMonths: z.number().nullable(),
-      /** Null for an archived vehicle (SPEC §6.3). */
+      /** Null for an archived vehicle (spec due-dates). */
       due: Due.nullable(),
     }),
   ),

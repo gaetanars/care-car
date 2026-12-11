@@ -10,7 +10,7 @@ const WARNING =
   "Ce kilométrage est incohérent avec les points voisins (le km réel ne devrait pas décroître dans le temps).";
 
 /**
- * Warning text when the new point breaks monotonic real km (SPEC §7, §14 #3),
+ * Warning text when the new point breaks monotonic real km (spec odometer),
  * null otherwise. `excludeInterventionId`: the point being edited.
  */
 export function mileageWarning(

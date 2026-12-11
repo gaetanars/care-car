@@ -4,7 +4,7 @@ import type {
   OdometerReplacement,
 } from "./types";
 
-/** Real km = displayed km + offsets of counter changes on or before `date` (SPEC §6.1). */
+/** Real km = displayed km + offsets of counter changes on or before `date` (spec odometer). */
 export function realKm(
   date: string,
   displayedKm: number,
@@ -53,7 +53,7 @@ export function currentPoint(points: MileagePoint[]): MileagePoint | null {
 /**
  * True if real km decreases over time against `others`: a strictly earlier
  * point higher, or a strictly later point lower. Same date: no constraint
- * (SPEC §6.1, §7).
+ * (spec odometer).
  */
 export function isMileageInconsistent(
   point: MileagePoint,

@@ -18,7 +18,7 @@ const readOrNull = async (storedPdfPath: string) => {
   }
 };
 
-/** Logbook PDF: generated sheet + merged invoices, after the owner check (SPEC §10). */
+/** Logbook PDF: generated sheet + merged invoices, after the owner check (spec logbook-export). */
 export async function GET(
   _request: Request,
   { params }: RouteContext<"/vehicles/[id]/export">,

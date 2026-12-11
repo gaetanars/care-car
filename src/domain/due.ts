@@ -23,7 +23,7 @@ interface Base {
   km: number;
 }
 
-/** Latest intervention containing the operation type (SPEC §6.3 point 1). */
+/** Latest intervention containing the operation type (spec due-dates). */
 export function lastRealization(
   operationTypeId: number,
   interventions: Intervention[],
@@ -57,7 +57,7 @@ function statusOf(
   return "ok";
 }
 
-/** Due date, status and projection of one plan item (SPEC §6.3–6.5). */
+/** Due date, status and projection of one plan item (spec due-dates). */
 export function computeDue(
   planItem: PlanItem,
   vehicle: Vehicle,
@@ -122,7 +122,7 @@ export function computeDue(
   };
 }
 
-/** Dues of every plan item; empty for an archived vehicle (SPEC §6.3). */
+/** Dues of every plan item; empty for an archived vehicle (spec due-dates). */
 export function computeVehicleDues(
   planItems: PlanItem[],
   vehicle: Vehicle,

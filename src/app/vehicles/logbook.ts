@@ -21,7 +21,7 @@ export const date = (iso: string) =>
 const kmFormat = new Intl.NumberFormat("fr-FR");
 const km = (n: number) => `${kmFormat.format(n)} km`;
 
-/** Displayed km, plus the real km when a counter change makes them differ (SPEC §6.1). */
+/** Displayed km, plus the real km when a counter change makes them differ (spec odometer). */
 const kmWithReal = (displayed: number, real: number) =>
   displayed === real ? km(displayed) : `${km(displayed)} (réel ${km(real)})`;
 
@@ -30,7 +30,7 @@ const row = (label: string, value: string): SheetLine => ({
   text: `${label} : ${value}`,
 });
 
-/** Logbook content of an owned vehicle as formatted text lines (SPEC §10). */
+/** Logbook content of an owned vehicle as formatted text lines (spec logbook-export). */
 export function buildLogbookSheet(
   ownerId: string,
   vehicle: Vehicle,

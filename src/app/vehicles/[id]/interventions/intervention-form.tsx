@@ -55,7 +55,7 @@ const emptyLine = () => ({
   amount: "",
 });
 
-/** Intervention entry/edit form (SPEC §7): N operations × N part lines, live total. */
+/** Intervention entry/edit form (spec interventions): N operations × N part lines, live total. */
 export function InterventionForm({
   vehicleId,
   interventionId,

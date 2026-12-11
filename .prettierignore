@@ -7,4 +7,5 @@ data
 drizzle/meta
 playwright-report
 test-results
-SPEC.md
+.agents
+openspec/changes/archive

@@ -136,7 +136,7 @@ describe("get_vehicle", () => {
     });
   });
 
-  it("gives due km as displayed and real km after a counter change (§6.1)", () => {
+  it("gives due km as displayed and real km after a counter change", () => {
     addReplacement(a, va, {
       date: "2026-04-01",
       oldCounterKm: 62_000,
@@ -154,7 +154,7 @@ describe("get_vehicle", () => {
     expect(listDueItemsTool(a, {}).items.length).toBeGreaterThan(0);
   });
 
-  it("gives an archived vehicle a plan without status (§6.3)", () => {
+  it("gives an archived vehicle a plan without status", () => {
     archiveVehicle(a, va, { archivedAt: "2026-06-01", reason: null });
     const r = getVehicleTool(a, { vehicleId: va });
     if (!r.ok) throw new Error(r.error);
@@ -265,7 +265,7 @@ describe("search_interventions", () => {
 });
 
 describe("get_costs", () => {
-  it("returns totals, per-type parts and the labor note (§6.7)", () => {
+  it("returns totals, per-type parts and the labor note", () => {
     const r = getCostsTool(a, { year: 2026 });
     if (!r.ok) throw new Error(r.error);
     expect(r.data.totals).toEqual({

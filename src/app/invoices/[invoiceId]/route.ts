@@ -8,7 +8,7 @@ import { id as idSchema } from "@/app/vehicles/schemas";
 
 const notFound = () => new Response("Not found", { status: 404 });
 
-/** Invoices are only served after the owner check (SPEC §8, §13.6), never statically. */
+/** Invoices are only served after the owner check (spec invoices, access-control), never statically. */
 export async function GET(
   request: Request,
   { params }: RouteContext<"/invoices/[invoiceId]">,

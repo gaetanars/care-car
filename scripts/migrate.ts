@@ -1,4 +1,4 @@
-// Dev helper: the app applies migrations itself at startup (SPEC §13.2).
+// Dev helper: the app applies migrations itself at startup.
 import { join } from "node:path";
 import { mkdirSync } from "node:fs";
 import Database from "better-sqlite3";

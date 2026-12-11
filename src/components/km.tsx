@@ -6,7 +6,7 @@ import {
 
 const number = new Intl.NumberFormat("fr-FR");
 
-/** Displayed km; when the real km differs (counter change), it shows in a popover (SPEC §6.1). */
+/** Displayed km; when the real km differs (counter change), it shows in a popover (spec odometer). */
 export function Km({
   displayedKm,
   realKm,

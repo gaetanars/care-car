@@ -15,7 +15,7 @@ const oil: PlanItem = {
   baseline: "unknown",
 };
 
-describe("vehicleSummary (SPEC §7)", () => {
+describe("vehicleSummary", () => {
   it("has no current point nor projection without points", () => {
     const s = vehicleSummary([oil], vehicle, [], [], [], today);
     expect(s.current).toBeNull();

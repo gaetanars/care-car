@@ -12,7 +12,7 @@ const notFound = () => new Response("Not found", { status: 404 });
 const frDate = (iso: string) => iso.split("-").reverse().join("/");
 const frNumber = new Intl.NumberFormat("fr-FR");
 
-/** iCal feed (SPEC §9): the token is the only authentication. */
+/** iCal feed (spec ical-feed): the token is the only authentication. */
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ file: string }> },

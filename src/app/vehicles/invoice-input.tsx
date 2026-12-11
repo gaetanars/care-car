@@ -5,7 +5,7 @@ import { Upload } from "lucide-react";
 import { Banner } from "@/components/banner";
 import { MAX_UPLOAD_BYTES } from "@/lib/limits";
 
-/** PDF picker; the server re-checks type and size (SPEC §7, §8). */
+/** PDF picker; the server re-checks type and size (spec invoices). */
 export function InvoiceInput({ label = "Factures (PDF)" }: { label?: string }) {
   const [error, setError] = useState<string | null>(null);
   return (

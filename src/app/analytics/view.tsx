@@ -36,7 +36,7 @@ const Empty = () => (
   <p className="text-ink-muted">Aucune donnée sur la période.</p>
 );
 
-/** Analytics screen shared by `/analytics` and the vehicle tab (SPEC §7, §11). */
+/** Analytics screen shared by `/analytics` and the vehicle tab (spec analytics). */
 export function AnalyticsView({
   path,
   fixedVehicleId,

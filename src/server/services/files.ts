@@ -7,7 +7,7 @@ import { logger } from "@/server/logger";
 
 const filesRoot = () => resolve(dataDir(), "files");
 
-/** Magic bytes `%PDF-` (SPEC §8). */
+/** Magic bytes `%PDF-` (spec invoices). */
 export function isPdf(buf: Uint8Array): boolean {
   return (
     buf.length >= 5 &&
@@ -33,7 +33,7 @@ export function invoiceAbsolutePath(rel: string): string {
   return abs;
 }
 
-/** Writes the PDF and returns its path relative to `DATA_DIR/files` (SPEC §8). */
+/** Writes the PDF and returns its path relative to `DATA_DIR/files` (spec invoices). */
 export async function saveInvoice(
   vehicleId: number,
   interventionId: number,

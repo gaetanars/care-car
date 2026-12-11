@@ -19,7 +19,7 @@ describe("isIsoDate", () => {
   });
 });
 
-describe("alert constants (SPEC §6.4)", () => {
+describe("alert constants", () => {
   it("are 28 days and 1000 km", () => {
     expect(ALERT_DAYS).toBe(28);
     expect(ALERT_KM).toBe(1000);

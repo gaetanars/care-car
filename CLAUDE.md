@@ -1,8 +1,8 @@
 # care-car — carnet d'entretien véhicules
 
-Application web responsive (mobile d'abord) de suivi d'entretien de véhicules personnels. **`SPEC.md` est la source de vérité** (V1 validée, décisions au §14). Ne pas le charger en entier : lire les § utiles. En cas d'écart entre code et spec, le signaler au lieu de choisir en silence.
+Application web responsive (mobile d'abord) de suivi d'entretien de véhicules personnels. **`openspec/specs/` est la source de vérité** (une spec par capacité) : ne lire que celles utiles. En cas d'écart entre code et spec, le signaler au lieu de choisir en silence.
 
-Suivi : `docs/ROADMAP.md` (jalons, critères de sortie). Un jalon se réalise avec `/jalon`.
+Tout changement de comportement passe par OpenSpec : `/openspec-propose` → `/openspec-apply-change` → `/openspec-verify-change` → `/openspec-archive-change`.
 
 ## Commandes
 
@@ -13,28 +13,29 @@ Suivi : `docs/ROADMAP.md` (jalons, critères de sortie). Un jalon se réalise av
 
 ## Carte du code
 
-- `src/domain/` : moteur de règles §6, **pur** (ni base, ni HTTP, ni framework ; `today` injecté).
-- `src/server/db/` : client Drizzle, schéma. `src/server/data/` : **seule** couche d'accès base, filtrée par `ownerId` (§4).
+- `openspec/` : `specs/` (comportement attendu), `changes/` (changements en cours et archivés), `config.yaml` (glossaire, hors périmètre).
+- `src/domain/` : moteur de règles, **pur** (ni base, ni HTTP, ni framework ; `today` injecté).
+- `src/server/db/` : client Drizzle, schéma. `src/server/data/` : **seule** couche d'accès base, filtrée par `ownerId`.
 - `src/server/auth/` (Better Auth), `src/server/services/` (pdf, ical, files).
 - `src/app/`, `src/components/` (`ui/` = shadcn via CLI), `e2e/`, `seed/`, `drizzle/` (migrations générées, immuables).
 - Les `.claude/rules/*.md` se chargent selon les chemins touchés : elles portent les règles détaillées.
 
-## Règles structurantes (§ du SPEC)
+## Règles structurantes (spec entre parenthèses)
 
-- Isolation par propriétaire ; un admin ne voit pas les véhicules des autres (§4). Imposée par lint + test d'isolation.
-- Liste blanche `user.allowed` vérifiée à chaque requête ; fichiers servis après contrôle du propriétaire (§13.6).
-- Montants en centimes entiers TTC ; dates ISO `YYYY-MM-DD` (§5).
-- Km saisi = km **affiché** ; tous les calculs utilisent le km **réel** (§6.1).
-- MO jamais répartie entre opérations ; analyses par type d'opération = pièces seules (§6.7).
-- Factures : PDF uniquement (conversion d'images reportée) ; magic bytes ; 10 Mo par envoi (§8).
+- Isolation par propriétaire ; un admin ne voit pas les véhicules des autres (`access-control`). Imposée par lint + test d'isolation.
+- Liste blanche `user.allowed` vérifiée à chaque requête (`access-control`) ; fichiers servis après contrôle du propriétaire (`invoices`).
+- Montants en centimes entiers TTC ; dates ISO `YYYY-MM-DD`.
+- Km saisi = km **affiché** ; tous les calculs utilisent le km **réel** (`odometer`).
+- MO jamais répartie entre opérations ; analyses par type d'opération = pièces seules (`costs`).
+- Factures : PDF uniquement (conversion d'images reportée) ; magic bytes ; 10 Mo par envoi (`invoices`).
 - Seuils 28 jours / 1 000 km = constantes (`src/domain/constants.ts`).
-- Pas de worker ni de tâche planifiée ; pas de serverless (SQLite) (§13.1).
-- Contrôle technique : contre-visite sans effet ; 1re échéance = immatriculation + 48 mois, puis 24 (§6.5).
-- iCal : cible Apple Calendar, `VALARM` J-28, pas de second événement (§9).
+- Pas de worker ni de tâche planifiée ; pas de serverless (SQLite).
+- Contrôle technique : contre-visite sans effet ; 1re échéance = immatriculation + 48 mois, puis 24 (`due-dates`).
+- iCal : cible Apple Calendar, `VALARM` J-28, pas de second événement (`ical-feed`).
 
 ## Conventions
 
-- Interface en français uniquement, glossaire §3. Identifiants de code en anglais, alignés sur §5.
+- Interface en français uniquement, glossaire dans `openspec/config.yaml`. Identifiants de code en anglais, alignés sur `src/server/db/schema.ts`.
 - Catalogue et plans types : `seed/catalogue.json` (rédigé depuis l'export Numbers).
 - Secrets uniquement en variables d'environnement (`.env.example` liste les noms), jamais dans le dépôt.
 - pnpm uniquement. Commits Conventional Commits en anglais ; aucun push ni PR sans accord.
@@ -43,11 +44,11 @@ Suivi : `docs/ROADMAP.md` (jalons, critères de sortie). Un jalon se réalise av
 
 1. `pnpm check` vert. Un hook Stop le lance et bloque tant qu'il échoue.
 2. `pnpm test:e2e` vert pour le parcours touché.
-3. Agent `spec-reviewer` sans écart bloquant.
-4. `docs/ROADMAP.md` à jour.
+3. `/openspec-verify-change` sans écart bloquant.
+4. Change archivé (`/openspec-archive-change`).
 
 ## Pièges
 
 - Cette version de Next diffère de l'entraînement du modèle : lire `node_modules/next/dist/docs/` (voir `.claude/rules/nextjs.md`).
-- Point ouvert ou ambigu du SPEC : s'arrêter et poser la question, ne pas trancher seul.
+- Point ouvert ou ambigu d'une spec : s'arrêter et poser la question, ne pas trancher seul.
 - Une correction qui se répète devient une règle dans `.claude/rules/` ou une règle lint, pas une mémoire auto.

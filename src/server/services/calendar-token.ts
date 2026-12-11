@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
-/** 256 bits of randomness (SPEC §9). */
+/** 256 bits of randomness (spec ical-feed). */
 export const newCalendarToken = () => randomBytes(32).toString("base64url");
 
 export const hashCalendarToken = (token: string) =>

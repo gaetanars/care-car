@@ -20,7 +20,7 @@ export const escapeText = (text: string) =>
     .replaceAll("\r\n", "\\n")
     .replaceAll("\n", "\\n");
 
-/** RFC 5545 §3.1: lines of at most 75 octets, continuation starts with a space; never splits a UTF-8 character. */
+/** RFC 5545 section 3.1: lines of at most 75 octets, continuation starts with a space; never splits a UTF-8 character. */
 export function fold(line: string): string {
   const parts: string[] = [];
   let current = "";
@@ -41,7 +41,7 @@ export function fold(line: string): string {
   return parts.join("\r\n");
 }
 
-/** iCalendar feed (SPEC §9): all-day events with a `VALARM` `ALERT_DAYS` before. */
+/** iCalendar feed (spec ical-feed): all-day events with a `VALARM` `ALERT_DAYS` before. */
 export function buildCalendar(
   events: CalendarEvent[],
   { now, host }: { now: Date; host: string },
