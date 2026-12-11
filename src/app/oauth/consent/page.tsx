@@ -5,6 +5,7 @@ import { Banner } from "@/components/banner";
 import { getAuth, MCP_SCOPE } from "@/server/auth/auth";
 import { requireUser } from "@/server/auth/session";
 import { ConsentButtons } from "./consent-buttons";
+import { toSearchParams } from "./query";
 
 type Params = Record<string, string | string[] | undefined>;
 
@@ -16,11 +17,7 @@ const SCOPE_LABELS: Record<string, string> = {
 
 async function Consent({ searchParams }: { searchParams: Promise<Params> }) {
   await requireUser();
-  const params = await searchParams;
-  const query = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    if (typeof value === "string") query.set(key, value);
-  }
+  const query = toSearchParams(await searchParams);
   const invalid = (
     <Banner tone="late" role="alert" title="Demande invalide">
       Le lien d&apos;autorisation est invalide ou expiré. Relancez la connexion
