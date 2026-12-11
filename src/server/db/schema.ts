@@ -14,7 +14,7 @@ import type { OperationTypeCode } from "@/domain/types";
 const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 
 // Better Auth tables (names and fields imposed by the library) plus the
-// application fields `role` and `allowed` (SPEC §4, §13.6).
+// application fields `role` and `allowed` (spec access-control).
 export const user = sqliteTable("user", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
@@ -95,7 +95,7 @@ export const verification = sqliteTable("verification", {
     .notNull(),
 });
 
-// OAuth provider / MCP tables (SPEC §15), generated from the Better Auth plugin schema.
+// OAuth provider / MCP tables (spec mcp-server), generated from the Better Auth plugin schema.
 // Names and fields are imposed by the library.
 export const jwks = sqliteTable("jwks", {
   id: text("id").primaryKey(),
@@ -302,8 +302,8 @@ export const oauthClientAssertion = sqliteTable("oauth_client_assertion", {
   expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
 });
 
-// Business tables (SPEC §5). Integrity lives in the database: foreign keys,
-// CHECK constraints, cascades (§5 "Règles d'intégrité").
+// Business tables. Integrity lives in the database: foreign keys,
+// CHECK constraints, cascades.
 
 const ENERGIES = ["essence", "diesel", "hybride", "electrique"] as const;
 const BASELINES = ["unknown", "since_registration"] as const;
@@ -390,7 +390,7 @@ export const vehicle = sqliteTable(
   "vehicle",
   {
     id: id(),
-    // restrict: data is kept when a user is removed from the allow-list (§4).
+    // restrict: data is kept when a user is removed from the allow-list (spec access-control).
     ownerId: text("owner_id")
       .notNull()
       .references(() => user.id, { onDelete: "restrict" }),
@@ -541,7 +541,7 @@ export const partLine = sqliteTable(
     interventionOpId: integer("intervention_op_id")
       .notNull()
       .references(() => interventionOp.id, { onDelete: "cascade" }),
-    // restrict: a part referenced by a line cannot be deleted (§5).
+    // restrict: a part referenced by a line cannot be deleted (spec vehicles).
     partId: integer("part_id").references(() => part.id, {
       onDelete: "restrict",
     }),

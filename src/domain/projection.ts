@@ -4,7 +4,7 @@ import { comparePoints } from "./odometer";
 import type { MileagePoint } from "./types";
 
 /**
- * Average km/day over the last 12 months (SPEC §6.2), or null when the
+ * Average km/day over the last 12 months (spec odometer), or null when the
  * projection is unavailable (< 2 points, same day, or rate ≤ 0).
  */
 export function kmPerDay(points: MileagePoint[], today: string): number | null {

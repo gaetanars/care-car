@@ -10,7 +10,7 @@ import {
 
 export type FeedState = { url?: string; error?: string };
 
-/** Generates or regenerates the iCal token; the URL is returned once, only its hash is stored (SPEC §9). */
+/** Generates or regenerates the iCal token; the URL is returned once, only its hash is stored (spec ical-feed). */
 export async function rotateCalendarTokenAction(): Promise<FeedState> {
   const user = await getAllowedUser();
   if (!user) return { error: "Session expirée : reconnectez-vous." };

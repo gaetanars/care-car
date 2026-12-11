@@ -76,7 +76,7 @@ describe("POST /api/mcp", () => {
     expect(await res.text()).not.toContain("AA-123-AA");
   });
 
-  it("answers 401 once the user is removed from the allow-list (§13.6)", async () => {
+  it("answers 401 once the user is removed from the allow-list", async () => {
     revokeUser("admin", "a");
     expect((await POST(call())).status).toBe(401);
   });

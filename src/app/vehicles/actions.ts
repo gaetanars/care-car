@@ -91,7 +91,7 @@ export async function unarchiveVehicleAction(formData: FormData) {
   revalidatePath("/vehicles/archived");
 }
 
-/** Double confirmation (§5): the exact plate must be typed. */
+/** Double confirmation: the exact plate must be typed. */
 export async function deleteVehicleAction(
   _: FormState,
   formData: FormData,

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Build for the DS918+: docker buildx build --platform linux/amd64 (SPEC §13.4)
+# Build for the DS918+: docker buildx build --platform linux/amd64
 FROM node:26-alpine AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
 RUN npm i -g pnpm@12.11.2

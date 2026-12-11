@@ -1,4 +1,4 @@
-/** Domain inputs, aligned on SPEC §5. Amounts in cents, dates ISO `YYYY-MM-DD`. */
+/** Domain inputs, aligned on the database schema. Amounts in cents, dates ISO `YYYY-MM-DD`. */
 
 export interface OdometerReading {
   date: string;
@@ -27,12 +27,12 @@ export interface Intervention {
   ops: InterventionOp[];
 }
 
-/** `operation_type.category` (SPEC §5). */
+/** `operation_type.category`. */
 export type Category = "entretien" | "reparation" | "reglementaire";
 
 export type Baseline = "unknown" | "since_registration";
 
-/** `operation_type.code` (SPEC §5). */
+/** `operation_type.code`. */
 export type OperationTypeCode = "controle_technique" | "contre_visite_ct";
 
 export interface PlanTemplateItem {
@@ -51,7 +51,7 @@ export interface Vehicle {
   archivedAt: string | null;
 }
 
-/** A mileage point with its real km (SPEC §6.1). */
+/** A mileage point with its real km (spec odometer). */
 export interface MileagePoint {
   date: string;
   realKm: number;
@@ -68,6 +68,6 @@ export interface Due {
   dueDate: string | null;
   projectedDate: string | null;
   effectiveDate: string | null;
-  /** Latest intervention containing the operation type (SPEC §7), not the registration baseline. */
+  /** Latest intervention containing the operation type (spec vehicles), not the registration baseline. */
   lastRealization: { date: string; km: number } | null;
 }

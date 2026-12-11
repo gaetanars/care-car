@@ -11,7 +11,7 @@ import {
 import { Banner } from "@/components/banner";
 import { Button } from "@/components/ui/button";
 
-/** `warning`: non-blocking, resubmit with `confirmMileage=1` to confirm (SPEC §7). */
+/** `warning`: non-blocking, resubmit with `confirmMileage=1` to confirm (spec odometer). */
 export type FormState = { error?: string; warning?: string };
 
 const INITIAL: FormState = {};

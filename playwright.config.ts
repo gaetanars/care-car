@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: { baseURL: BASE_URL, trace: "on-first-retry" },
   projects: [{ name: "mobile", use: { ...devices["iPhone 14"] } }],
-  // Production build on a throwaway DATA_DIR (SPEC §13.4).
+  // Production build on a throwaway DATA_DIR.
   webServer: {
     command: `rm -rf ${DATA_DIR} && pnpm build && pnpm start --port ${PORT}`,
     url: `${BASE_URL}/api/health`,

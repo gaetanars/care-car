@@ -25,7 +25,7 @@ export interface AnalyticsIntervention {
 
 export interface AnalyticsVehicle {
   id: number;
-  /** Real-km points (SPEC §6.1). */
+  /** Real-km points (spec odometer). */
   points: MileagePoint[];
 }
 
@@ -39,7 +39,7 @@ export interface AnalyticsFilters {
 
 export interface CostBreakdown {
   parts: number;
-  /** Null under a category filter: labor is never split (SPEC §6.7). */
+  /** Null under a category filter: labor is never split (spec costs). */
   labor: number | null;
   total: number;
 }

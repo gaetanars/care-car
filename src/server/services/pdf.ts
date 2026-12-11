@@ -97,7 +97,7 @@ async function loadInvoice(
   }
 }
 
-/** A4 sheet laid out from `sheet`, followed by the readable invoices in the given order (SPEC §10). */
+/** A4 sheet laid out from `sheet`, followed by the readable invoices in the given order (spec logbook-export). */
 export async function buildLogbookPdf(
   sheet: LogbookSheet,
   invoices: InvoiceInput[],

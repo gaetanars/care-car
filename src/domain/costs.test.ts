@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { interventionCostCents, operationCostCents } from "./costs";
 
-describe("costs (SPEC §6.7)", () => {
+describe("costs", () => {
   const op = (...amounts: number[]) => ({
     operationTypeId: 1,
     partLines: amounts.map((amountCents) => ({ amountCents })),

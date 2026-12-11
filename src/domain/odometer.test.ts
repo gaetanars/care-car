@@ -15,7 +15,7 @@ const change: OdometerReplacement = {
   newCounterKm: 100,
 };
 
-describe("realKm (SPEC §6.1)", () => {
+describe("realKm", () => {
   it("is the displayed km without any counter change", () => {
     expect(realKm("2026-01-01", 5000, [])).toBe(5000);
   });
@@ -82,7 +82,7 @@ describe("mileagePoints / currentPoint", () => {
   });
 });
 
-describe("isMileageInconsistent (SPEC §7)", () => {
+describe("isMileageInconsistent", () => {
   const point = { date: "2026-03-01", realKm: 10_000 };
 
   it("is consistent with no other point", () => {

@@ -1,0 +1,69 @@
+schema: spec-driven
+
+context: |
+  Language: fr
+  All artifacts must be written in fr.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  # Projet
+
+  care-car : application web responsive, mobile d'abord (toute saisie doit être
+  réalisable d'une main sur smartphone), de suivi d'entretien de véhicules
+  personnels. Stack et conventions de code : CLAUDE.md et .claude/rules/.
+  Modèle de données : src/server/db/schema.ts fait foi.
+
+  # Glossaire (terminologie de l'interface)
+
+  - Intervention : passage au garage ou travail réalisé soi-même, à une date et un
+    kilométrage donnés. Équivalent d'une facture.
+  - Opération : travail élémentaire réalisé lors d'une intervention (ex. vidange,
+    remplacement des plaquettes AV).
+  - Type d'opération : entrée du catalogue (ex. « Vidange », « Freinage »).
+    Catégorie : Entretien, Réparation ou Réglementaire.
+  - Plan d'entretien : opérations périodiques d'un véhicule, avec leur périodicité
+    (km et/ou mois).
+  - Plan type : plan d'entretien de référence par énergie, géré par l'admin.
+  - Échéance : date et/ou kilométrage auxquels une opération périodique est due.
+  - Relevé kilométrique : kilométrage constaté à une date.
+  - Prestataire : garage ou « Moi-même ».
+  - MO : main d'œuvre, montant porté par l'intervention.
+  - Fluide : huile moteur, huile de boîte, liquide de refroidissement, liquide de
+    frein, etc.
+  - Pièce de référence : pièce identifiée (type, marque, référence) dans la banque
+    du véhicule.
+
+  # Hors périmètre
+
+  - Récupération automatique des prix fournisseurs (les URLs sont saisies à la main).
+  - Mode hors ligne.
+  - Partage d'un véhicule entre plusieurs utilisateurs.
+  - Coût total de possession (carburant, assurance, péages) : entretien et
+    réparation seulement.
+  - Notifications email ou push (le flux iCal couvre les alertes).
+  - Recherche par immatriculation (SIV), plans constructeurs automatiques.
+  - Multilingue : interface en français uniquement.
+  - Dépôt d'images converties en PDF (reporté : factures en PDF uniquement).
+  - Import de données depuis un fichier : saisie manuelle.
+
+  # Conventions
+
+  - Interface en français ; identifiants de code en anglais, alignés sur le schéma.
+  - Montants en euros TTC, stockés en centimes entiers. Dates ISO YYYY-MM-DD.
+  - Aucune tâche planifiée ni worker : tout est calculé à la demande.
+
+  # Contrôles obligatoires sur tout changement
+
+  - Toute lecture ou écriture de donnée véhicule passe par src/server/data avec
+    ownerId, avec un test d'isolation par propriétaire.
+  - La liste blanche (user.allowed) est vérifiée à chaque requête.
+  - Les fichiers sont servis après contrôle du propriétaire.
+  - Toute entrée est validée côté serveur.
+  - Aucun secret versionné.
+  - src/domain reste pur (ni base, ni HTTP, ni framework) et couvert à 100 % des
+    branches.
+  - Rien de hors périmètre ni de non demandé.
+
+  # Définition de fini
+
+  - pnpm check vert.
+  - pnpm test:e2e vert pour le parcours touché.

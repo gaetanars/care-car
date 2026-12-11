@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { planItemsFromTemplate } from "./plan";
 
-describe("planItemsFromTemplate (SPEC §6.6)", () => {
+describe("planItemsFromTemplate", () => {
   it("copies items; baseline is since_registration for the CT only", () => {
     const items = planItemsFromTemplate([
       {

@@ -3,7 +3,7 @@ import { kmPerDay } from "./projection";
 
 const today = "2026-10-11";
 
-describe("kmPerDay (SPEC §6.2)", () => {
+describe("kmPerDay", () => {
   it("is null without points", () => {
     expect(kmPerDay([], today)).toBeNull();
   });

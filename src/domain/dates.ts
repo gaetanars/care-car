@@ -1,6 +1,6 @@
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-/** True for a real calendar date written `YYYY-MM-DD` (SPEC §5: ISO dates). */
+/** True for a real calendar date written `YYYY-MM-DD` (ISO dates). */
 export function isIsoDate(value: string): boolean {
   const match = ISO_DATE.exec(value);
   if (!match) return false;
@@ -28,7 +28,7 @@ function toUtcMs(date: string): number {
   return Date.UTC(year, month - 1, day);
 }
 
-/** Adds months, clamping to the last day of the target month (SPEC §6.3). */
+/** Adds months, clamping to the last day of the target month (spec due-dates). */
 export function addMonths(date: string, months: number): string {
   const [year, month, day] = date.split("-").map(Number) as [
     number,

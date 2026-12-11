@@ -5,7 +5,7 @@ import { listInterventions } from "@/server/data/interventions";
 import { listPlanItems, type Vehicle } from "@/server/data/vehicles";
 import { today } from "./form-utils";
 
-/** Mileage, projection and dues of an owned vehicle (SPEC §6, §7). */
+/** Mileage, projection and dues of an owned vehicle (spec vehicles). */
 export function loadSummary(ownerId: string, vehicle: Vehicle) {
   const planItems = listPlanItems(ownerId, vehicle.id);
   const replacements = listReplacements(ownerId, vehicle.id);

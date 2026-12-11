@@ -9,7 +9,7 @@ import { mcp } from "@better-auth/mcp";
 import { authStore } from "@/server/data/auth-store";
 import { isUserAllowed } from "@/server/data/users";
 
-/** Canonical MCP resource (SPEC §15): exactly the URL entered in claude.ai. */
+/** Canonical MCP resource (spec mcp-server): exactly the URL entered in claude.ai. */
 export function mcpResourceUrl() {
   const base = process.env.APP_URL;
   if (base) return `${base}/api/mcp`;
@@ -32,7 +32,7 @@ function build() {
       google: {
         clientId: process.env.GOOGLE_CLIENT_ID ?? "",
         clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
-        // Unknown email → `?error=signup_disabled`: only the admin creates user rows (SPEC §4).
+        // Unknown email → `?error=signup_disabled`: only the admin creates user rows (spec access-control).
         disableSignUp: true,
       },
     },
@@ -76,7 +76,7 @@ function build() {
         allowed: { type: "boolean", defaultValue: false, input: false },
       },
     },
-    // 30 rolling days (SPEC §13.6)
+    // 30 rolling days (spec access-control)
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },
   });
 }

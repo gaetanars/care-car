@@ -12,7 +12,7 @@ function log(level: Level, msg: string, fields: Record<string, unknown> = {}) {
   process.stdout.write(`${line}\n`);
 }
 
-/** JSON logs on stdout (SPEC §13.4). */
+/** JSON logs on stdout. */
 export const logger = {
   debug: (msg: string, fields?: Record<string, unknown>) =>
     log("debug", msg, fields),

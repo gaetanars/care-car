@@ -9,7 +9,7 @@ import { MCP_SCOPE, getAuth, mcpResourceUrl } from "@/server/auth/auth";
 import { isUserAllowed } from "@/server/data/users";
 import { registerTools } from "./tools";
 
-// Read-only MCP server (SPEC §15). Stateless: POST only.
+// Read-only MCP server (spec mcp-server). Stateless: POST only.
 
 const unauthorized = () =>
   new Response(
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     auth,
     async (req, claims) => {
       const sub = claims.sub;
-      // Allow-list rechecked on every call (SPEC §13.6); the owner is always the token subject.
+      // Allow-list rechecked on every call (spec access-control); the owner is always the token subject.
       if (!sub || !isUserAllowed(sub)) return unauthorized();
       const handler = createMcpHandler(() => {
         const server = new McpServer({ name: "care-car", version: "1.0.0" });

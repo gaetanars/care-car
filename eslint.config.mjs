@@ -6,12 +6,12 @@ const dbPatterns = [
   {
     group: ["better-sqlite3", "drizzle-orm", "drizzle-orm/*"],
     message:
-      "Accès base réservé à src/server/db et src/server/data (CLAUDE.md, SPEC §13.2).",
+      "Accès base réservé à src/server/db et src/server/data (CLAUDE.md).",
   },
   {
     group: ["@/server/db", "@/server/db/*", "**/server/db", "**/server/db/*"],
     message:
-      "Passer par la couche d'accès src/server/data, filtrée par owner_id (SPEC §4).",
+      "Passer par la couche d'accès src/server/data, filtrée par owner_id (spec access-control).",
   },
 ];
 
@@ -19,8 +19,7 @@ const domainPatterns = [
   ...dbPatterns,
   {
     group: ["@/server/*", "next", "next/*", "react", "react/*", "react-dom"],
-    message:
-      "src/domain est un module pur : ni serveur, ni framework (SPEC §13.2).",
+    message: "src/domain est un module pur : ni serveur, ni framework.",
   },
 ];
 
@@ -49,12 +48,12 @@ const eslintConfig = defineConfig([
         "error",
         {
           selector: "NewExpression[callee.name='Date'][arguments.length=0]",
-          message: "Injecter `today` au lieu de new Date() (SPEC §6).",
+          message: "Injecter `today` au lieu de new Date().",
         },
         {
           selector:
             "CallExpression[callee.object.name='Date'][callee.property.name='now']",
-          message: "Injecter `today` au lieu de Date.now() (SPEC §6).",
+          message: "Injecter `today` au lieu de Date.now().",
         },
       ],
     },

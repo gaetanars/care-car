@@ -1,6 +1,6 @@
 import type { Due } from "./types";
 
-/** Counts of late and upcoming dues (SPEC §7). */
+/** Counts of late and upcoming dues (spec dashboard). */
 export function countAlerts(dues: Due[]): { late: number; upcoming: number } {
   return {
     late: dues.filter((d) => d.status === "en_retard").length,

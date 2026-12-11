@@ -20,7 +20,7 @@ Auto-hébergé, mobile d'abord, vos données restent chez vous.
 ---
 
 > [!NOTE]
-> **Statut : V1 complète** (v0.1.0). Reste à valider à la main : l'abonnement iCal dans Apple Calendar et l'ouverture d'un carnet PDF réel. La conversion d'images de factures en PDF est reportée. Voir [`docs/ROADMAP.md`](docs/ROADMAP.md).
+> **Statut : V1 complète** (v0.1.0). Reste à valider à la main : l'abonnement iCal dans Apple Calendar et l'ouverture d'un carnet PDF réel. La conversion d'images de factures en PDF est reportée. Les points ouverts sont suivis dans les [issues](https://github.com/gaetanars/care-car/issues).
 
 ## ✨ Fonctionnalités
 
@@ -49,6 +49,7 @@ flowchart LR
 ```
 
 - **Une seule application** Next.js (App Router) + TypeScript strict, Tailwind + shadcn/ui.
+- **Sortie `standalone`**, logs JSON sur stdout.
 - **SQLite** (WAL) via Drizzle ; migrations appliquées au démarrage.
 - **PDF générés dans l'application** (pdf-lib pour la fusion), sans service annexe.
 - **Instance unique avec disque persistant** : le serverless est exclu (SQLite).
@@ -219,7 +220,7 @@ drizzle/           migrations générées
 seed/              catalogue et plans types
 ```
 
-Documentation de référence : [`SPEC.md`](SPEC.md) (spécifications V1) · [`docs/ROADMAP.md`](docs/ROADMAP.md) (jalons).
+Documentation de référence : [`openspec/specs/`](openspec/specs/) (spécifications par capacité, gérées avec [OpenSpec](https://github.com/Fission-AI/OpenSpec)).
 
 ---
 

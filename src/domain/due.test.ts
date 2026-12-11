@@ -56,7 +56,7 @@ function due(
   return computeDue(item, v, interventions, replacements, points, now);
 }
 
-describe("base de calcul (SPEC §6.3)", () => {
+describe("base de calcul", () => {
   it("is a_renseigner without realization nor baseline", () => {
     expect(due(oil, [])).toEqual({
       operationTypeId: 1,
@@ -127,7 +127,7 @@ describe("base de calcul (SPEC §6.3)", () => {
   });
 });
 
-describe("contrôle technique (SPEC §6.5)", () => {
+describe("contrôle technique", () => {
   it("first due date is registration + 48 months, clamped", () => {
     expect(due(ct, [])).toMatchObject({
       baseDate: "2020-03-31",
@@ -159,7 +159,7 @@ describe("contrôle technique (SPEC §6.5)", () => {
   });
 });
 
-describe("statuts (SPEC §6.4)", () => {
+describe("statuts", () => {
   const monthsOnly: PlanItem = { ...oil, intervalKm: null, intervalMonths: 12 };
   // Realization on 2025-10-11 → due date 2026-10-11 = today.
   const history = [intervention("2025-10-11", 0, 1)];
@@ -217,7 +217,7 @@ describe("statuts (SPEC §6.4)", () => {
   });
 });
 
-describe("projection et date effective (SPEC §6.3 points 5-6)", () => {
+describe("projection et date effective", () => {
   // 10 km/day over the window; current km 55 000 on 2026-10-01.
   const readings: OdometerReading[] = [
     { date: "2026-09-01", displayedKm: 54_700 },
@@ -297,7 +297,7 @@ describe("computeVehicleDues", () => {
   });
 });
 
-describe("dernière réalisation (SPEC §7)", () => {
+describe("dernière réalisation", () => {
   it("is null for since_registration without realization", () => {
     const d = due(ct, []);
     expect(d.baseDate).toBe("2020-03-31");

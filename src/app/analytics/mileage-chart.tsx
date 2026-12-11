@@ -26,7 +26,7 @@ const dayMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 const monthYear = (iso: string) =>
   dateFormat.format(new Date(`${iso}T00:00:00`));
 
-/** Server-rendered real-km curves, one line per vehicle (SPEC §11). Axes show min/max only. */
+/** Server-rendered real-km curves, one line per vehicle (spec analytics). Axes show min/max only. */
 export function MileageChart({
   series,
   kmPerYear,

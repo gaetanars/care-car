@@ -9,7 +9,7 @@ const STYLE = {
   ok: { tone: "bg-ok-fill text-ok-ink", Icon: Check },
 } satisfies Record<DueStatus, { tone: string; Icon: typeof Check }>;
 
-/** Status chip: colour, icon and word together, never colour alone (labels of SPEC §6.4). */
+/** Status chip: colour, icon and word together, never colour alone (labels of spec due-dates). */
 export function StatusChip({
   status,
   count,

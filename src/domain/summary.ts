@@ -14,11 +14,11 @@ import type {
 export interface VehicleSummary {
   current: MileagePoint | null;
   kmPerDay: number | null;
-  /** Empty for an archived vehicle (SPEC §6.3). */
+  /** Empty for an archived vehicle (spec due-dates). */
   dues: Due[];
 }
 
-/** Current mileage, projection and dues of a vehicle (SPEC §7). */
+/** Current mileage, projection and dues of a vehicle (spec vehicles). */
 export function vehicleSummary(
   planItems: PlanItem[],
   vehicle: Vehicle,

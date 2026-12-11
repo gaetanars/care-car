@@ -16,7 +16,7 @@ function field<T>(schema: z.ZodType<T>, value: string | string[] | undefined) {
   return parsed.success ? parsed.data : null;
 }
 
-/** `from`/`to` win over `year` when either is given (SPEC §11, jalon 9). */
+/** `from`/`to` win over `year` when either is given (spec analytics). */
 export function parseFilters(params: SearchParams): {
   filters: AnalyticsFilters;
   year: number | null;

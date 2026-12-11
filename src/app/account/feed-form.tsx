@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { rotateCalendarTokenAction, type FeedState } from "./actions";
 
-/** iCal feed: the URL is shown once, right after generation (SPEC §7, §9). */
+/** iCal feed: the URL is shown once, right after generation (spec ical-feed). */
 export function FeedForm({ activeSince }: { activeSince: string | null }) {
   const [state, dispatch, pending] = useActionState<FeedState>(
     rotateCalendarTokenAction,
